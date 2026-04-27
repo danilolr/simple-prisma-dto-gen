@@ -1,0 +1,39 @@
+{
+  "name": "@custom-generators/simple-prisma-dto-gen",
+  "version": "1.1.0",
+  "main": "dist/bin.js",
+  "bin": {
+    "simple-prisma-class-generator": "dist/bin.js",
+    "simple-prisma-dto-gen": "dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "prisma",
+    "generator",
+    "nestjs",
+    "dto",
+    "swagger"
+  ],
+  "author": "Danilo Luiz Rheinheimer",
+  "license": "ISC",
+  "description": "Prisma generator for NestJS DTOs, enums and service scaffolding",
+  "dependencies": {
+    "@prisma/generator-helper": "^6.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
