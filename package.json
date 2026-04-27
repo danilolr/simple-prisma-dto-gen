@@ -1,6 +1,6 @@
 {
   "name": "@custom-generators/simple-prisma-dto-gen",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "main": "dist/bin.js",
   "bin": {
     "simple-prisma-class-generator": "dist/bin.js",
@@ -28,6 +28,10 @@
   "author": "Danilo Luiz Rheinheimer",
   "license": "ISC",
   "description": "Prisma generator for NestJS DTOs, enums and service scaffolding",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danilolr/simple-prisma-dto-gen.git"
+  },
   "dependencies": {
     "@prisma/generator-helper": "^6.19.0"
   },
