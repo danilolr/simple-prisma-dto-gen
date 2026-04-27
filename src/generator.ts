@@ -161,9 +161,6 @@ function getSwaggerPropertyType(type: string): string | null {
     if (baseType === 'bigint') {
         return 'BigInt'
     }
-    if (baseType.endsWith('Enum')) {
-        return baseType
-    }
     if (baseType === 'Prisma.JsonValue' || baseType === 'Prisma.InputJsonValue') {
         return 'Object'
     }
@@ -179,9 +176,13 @@ function getDtoSwaggerPropertyInfo(field: DMMF.Field, type: string): string {
         properties.push('nullable: true')
     }
 
-    const propType = getSwaggerPropertyType(type)
-    if (propType) {
-        properties.push(`type: () => ${propType}`)
+    if (field.kind === 'enum') {
+        properties.push(`enum: ${field.type}Enum`)
+    } else {
+        const propType = getSwaggerPropertyType(type)
+        if (propType) {
+            properties.push(`type: () => ${propType}`)
+        }
     }
     if (field.isList) {
         properties.push('isArray: true')
@@ -201,6 +202,9 @@ function getInsertSwaggerPropertyInfo(field: DMMF.Field): string {
     }
     if (field.type === 'Json') {
         properties.push('type: () => Object')
+    }
+    if (field.kind === 'enum') {
+        properties.push(`enum: ${field.type}Enum`)
     }
     if (field.isList) {
         properties.push('isArray: true')
